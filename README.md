@@ -16,20 +16,20 @@ echo 'xontrib load sh' >> ~/.xonshrc
 
 ## Usage
 
-Start the line with `! ` (exclamation mark with a space), then paste the sh-compatible command after it and run.
+Start the line with `! ` (exclamation mark with a space), then paste a sh-compatible command after it and run.
 The command’s syntax will be tested in the shells from the list (if installed), and the command will be run in
 the first matching shell. By default, the list of shells contains bash and sh.
 
 The command will run in an environment inherited from the current environment. If the command modifies the environment, the source xonsh environment will be modified too (can be turned off).
 
-To set the list of shells, use the following environment variable before loading the xontrib:
+To set the list of shells, use the following environment variable before loading xontrib:
 ```python
 $XONTRIB_SH_SHELLS = ['bash', 'sh']  # default
 xontrib load sh
 ! echo hello
 ```
 
-Also, you can set the shell explicitly i.e., `!bash ` or `!b ` (the first letter of the shell).
+Also, you can set the shell explicitly, i.e., `!bash ` or `!b ` (the first letter of the shell).
 
 ## The main use case
 
@@ -40,7 +40,7 @@ For example, you've found this bash command that checks for the existence of `cu
 TMP=/tmp && cd $TMP && ( [[ -x $(command -v curl) ]] && echo "Yes" || echo "No" )
 ```
 
-You hesitate about [how xonsh will execute this](https://github.com/anki-code/xonsh-cheatsheet/blob/main/README.md#three-most-frequent-things-that-newcomers-overlook), and you're absolutely right - there will be a syntax error. 
+You hesitate about [how xonsh will execute this](https://github.com/anki-code/xonsh-cheatsheet/blob/main/README.md#three-most-frequent-things-that-newcomers-overlook), and you're absolutely right — there will be a syntax error. 
 To run this command without changes, you need to prefix it with `! ` or `!b ` or `!bash ` . As a result, you won’t see the syntax error message.
 
 ## Examples
@@ -85,10 +85,10 @@ hello!
 
 #### Determining the shell on short command
 
-Even if you use several shells, the detection works fine when the commands contain shell-specific syntax.
+Even if you use several shells, the detection works fine when a command contains shell-specific syntax.
 However, for a very short command that is valid in all shells, the first shell from the list will be chosen, not necessarily the correct one.
 
-For example, if you have Bash and Fish in the list of shells, the short Fish command may be determined to be a Bash command.
+For example, if you have Bash and Fish in the list of shells, a short Fish command may be determined to be a Bash command.
 As a result, the command will fail:
 ```python
 $XONTRIB_SH_SHELLS = ['bash', 'fish']
@@ -110,9 +110,9 @@ Xonsh subprocess macros do not support multiline commands and require more keyst
 
 ## Additional options
 
-* `$XONTRIB_SH_USEFULL` (default `True`) - enables to set the shell explicitly by the name of the shell i.e. `!bash `.
-* `$XONTRIB_SH_USEFIRST` (default `True`) - enables to set the shell explicitly by the first letter i.e. `!b ` instead of `!bash `.
-* `$XONTRIB_SH_DISABLE_ENV_SYNC` (default `False`) - allows to disable environment syncing. By default, every environment change made in a foreign shell will be reproduced in Xonsh too.
+* `$XONTRIB_SH_USEFULL` (default `True`) - enables setting the shell explicitly by the name of the shell, i.e. `!bash `.
+* `$XONTRIB_SH_USEFIRST` (default `True`) - enables setting the shell explicitly by the first letter, i.e. `!b ` instead of `!bash `.
+* `$XONTRIB_SH_DISABLE_ENV_SYNC` (default `False`) - allows disabling environment syncing. By default, every environment change made in a foreign shell will be reproduced in Xonsh too.
 
 ## Links
 * This package is the part of [rc-awesome](https://github.com/anki-code/xontrib-rc-awesome) - awesome snippets of code for xonshrc in xonsh shell.
