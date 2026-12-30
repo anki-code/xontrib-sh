@@ -33,7 +33,7 @@ Also, you can set the shell explicitly i.e., `!bash ` or `!b ` (the first letter
 
 ## The main use case
 
-The main use case of `xontrib-sh` is when you copy and paste an environment-agnostic shell command from the internet  and you want to run it as is in Xonsh.
+The main use case of `xontrib-sh` is when you copy and paste an environment-agnostic shell command from the internet  and you want to run it in Xonsh as is.
 
 For example, you've found this bash command that checks for the existence of `curl`:
 ```bash
